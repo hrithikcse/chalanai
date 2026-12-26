@@ -24,19 +24,13 @@ Built on one idea: **the AI reads, the code checks, and a person decides.**
 
 ## How it works
 
-```mermaid
-flowchart LR
-    A[Receipt photo or PDF] --> B[Photo quality check]
-    B --> C[AI reads it twice]
-    C --> D[Compare both readings]
-    D --> E[Math validation]
-    E --> F{All clear?}
-    F -- Yes --> G[Verified]
-    F -- No --> H[Needs Review]
-    H --> I[Person checks and fixes]
-    I --> E
-    G --> J[Excel / CSV]
-```
+1. **Upload** a photo or PDF of the receipt
+2. **Photo check:** dark or blurry photos are cleaned up first
+3. **AI reads it twice**, and the two readings are compared
+4. **Math validation** checks every row and the total
+5. **Result:** *Verified*, or *Needs Review* with the doubtful cells highlighted
+6. **Fix and confirm:** a person corrects a cell and the math is checked again
+7. **Export** to Excel or CSV
 
 The AI is told to copy what is printed and never to correct it. If a shop wrote `40 × 55 = 2,300`, ChalanAI keeps the
 2,300 and flags the row, because the mistake on the paper is what the user needs to see.
