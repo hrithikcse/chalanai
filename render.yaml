@@ -1,0 +1,32 @@
+# Render Blueprint — deploys the FastAPI backend on Render's free plan.
+# Render dashboard → New → Blueprint → select this repo.
+services:
+  - type: web
+    name: chalanai-api
+    runtime: python
+    plan: free
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT --proxy-headers --forwarded-allow-ips='*'
+    healthCheckPath: /api/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.7
+      - key: AI_PROVIDER
+        value: gemini
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GEMINI_MODEL
+        value: gemini-3.5-flash-lite
+      - key: ACCESS_CODE # Render generates one; copy it from the Environment tab
+        generateValue: true
+      - key: DAILY_AI_LIMIT
+        value: "200"
+      - key: MAX_PARALLEL_EXTRACTIONS # the free plan has 512 MB RAM
+        value: "2"
+      - key: MALLOC_ARENA_MAX
+        value: "2"
+      - key: MOCK_MODE
+        value: "false"
+      - key: ALLOWED_ORIGINS
+        sync: false
