@@ -24,13 +24,7 @@ Built on one idea: **the AI reads, the code checks, and a person decides.**
 
 ## How it works
 
-1. **Upload** a photo or PDF of the receipt
-2. **Photo check:** dark or blurry photos are cleaned up first
-3. **AI reads it twice**, and the two readings are compared
-4. **Math validation** checks every row and the total
-5. **Result:** *Verified*, or *Needs Review* with the doubtful cells highlighted
-6. **Fix and confirm:** a person corrects a cell and the math is checked again
-7. **Export** to Excel or CSV
+![Upload, photo check, two AI reads, math check, then Verified and export, or Needs Review and a person fixes it](how-it-works.svg)
 
 The AI is told to copy what is printed and never to correct it. If a shop wrote `40 × 55 = 2,300`, ChalanAI keeps the
 2,300 and flags the row, because the mistake on the paper is what the user needs to see.
